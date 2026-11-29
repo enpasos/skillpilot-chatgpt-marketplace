@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "marketplace": "skillpilot-chatgpt-marketplace",
   "plugin": "skillpilot-coach",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "status": "experimental",
   "hostAcceptance": {
     "desktopInstall": "pending",
@@ -16,7 +16,7 @@
     "repository": "https://github.com/enpasos/skillpilot",
     "path": "ai/openai plugin/skillpilot-coach"
   },
-  "packageDigestSha256": "7c954b238ca39c67689e2c312f8653767f2506e65472c37e7f866520e1726e2f",
+  "packageDigestSha256": "c3e7a1f181573eeecc13bfd0917d643a643b4fe8e4fbea05907a2ffe0c2adf86",
   "files": {
     ".agents/plugins/marketplace.json": {
       "bytes": 430,
@@ -27,8 +27,8 @@
       "sha256": "efd9ede245457222f5f19b90c5846b383ca83401b4cb6a4e5c8bb00f66217cd6"
     },
     "CHANGELOG.md": {
-      "bytes": 1347,
-      "sha256": "b0ed20c4a2139b9e971d3dd8c6c6ac6d9ef81150cd1752304ff7e0815f7cdcb4"
+      "bytes": 1680,
+      "sha256": "066a49e5afe3e41a59736e11cc3066a54cdcc34192e1662043d2b445608f096e"
     },
     "LICENSE": {
       "bytes": 10089,
@@ -36,11 +36,11 @@
     },
     "README.md": {
       "bytes": 6864,
-      "sha256": "f169950b917f9fcfceda472a5baa95ffefbdc364856bca5c32e6936860b515bd"
+      "sha256": "3899d1d37f5b585c653351931fe4d2e0faf0a3cd223125650332501e2706debd"
     },
     "plugins/skillpilot-coach/.codex-plugin/plugin.json": {
       "bytes": 1883,
-      "sha256": "c924c417117f8ee2529f4de50e369ecf8e532173a7dc3193c238122b4e253546"
+      "sha256": "3cba8862f6a0a959f18cf8b1f30c31df3598c89f0362b8a1b5b22db2288b9582"
     },
     "plugins/skillpilot-coach/.mcp.json": {
       "bytes": 326,
@@ -55,16 +55,16 @@
       "sha256": "abacb5b257a9d2ac1d277d87af0a6dd10d30ca64ecadab960a76a99e04c5affa"
     },
     "plugins/skillpilot-coach/skills/skillpilot-coach/SKILL.md": {
-      "bytes": 32841,
-      "sha256": "c6fbb5cd83ef141a65d088f67ef80c8e5efb68fd21e6bcad44c35e716e4cba7c"
+      "bytes": 34730,
+      "sha256": "dc361de7016dc4d940429e1efb750aa113d2287fb53c627be6eaa5c02057362d"
     },
     "plugins/skillpilot-coach/skills/skillpilot-coach/agents/openai.yaml": {
       "bytes": 675,
       "sha256": "1c5e6c22abf4d428182f0492b549ad6cf86176edeee6f8e7928f19c871f6d262"
     },
     "plugins/skillpilot-coach/skills/skillpilot-coach/references/coaching-policy.md": {
-      "bytes": 31773,
-      "sha256": "3a307ef7f9dddd6f946714e7e994df9abac2d612013b0e51bcae5f479b6de6fc"
+      "bytes": 32064,
+      "sha256": "c804a9c383201e93267aa461c02a1674812aa2fa41e4dab6399fe7d6a34d8ead"
     },
     "validate.mjs": {
       "bytes": 6218,
