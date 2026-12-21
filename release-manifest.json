@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "marketplace": "skillpilot-chatgpt-marketplace",
   "plugin": "skillpilot-coach",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "status": "experimental",
   "hostAcceptance": {
     "desktopInstall": "pending",
@@ -16,7 +16,7 @@
     "repository": "https://github.com/enpasos/skillpilot",
     "path": "ai/openai plugin/skillpilot-coach"
   },
-  "packageDigestSha256": "c3e7a1f181573eeecc13bfd0917d643a643b4fe8e4fbea05907a2ffe0c2adf86",
+  "packageDigestSha256": "f04b547489a9a710f8b5e504197c6e68fba5a80be7494cb9753476af19ef9068",
   "files": {
     ".agents/plugins/marketplace.json": {
       "bytes": 430,
@@ -27,8 +27,8 @@
       "sha256": "efd9ede245457222f5f19b90c5846b383ca83401b4cb6a4e5c8bb00f66217cd6"
     },
     "CHANGELOG.md": {
-      "bytes": 1680,
-      "sha256": "066a49e5afe3e41a59736e11cc3066a54cdcc34192e1662043d2b445608f096e"
+      "bytes": 2896,
+      "sha256": "5c3660cd730b2f037af68d523b5a7337162fc7aa594f1372f37fc2e5dbb92671"
     },
     "LICENSE": {
       "bytes": 10089,
@@ -36,15 +36,19 @@
     },
     "README.md": {
       "bytes": 6864,
-      "sha256": "3899d1d37f5b585c653351931fe4d2e0faf0a3cd223125650332501e2706debd"
+      "sha256": "a5465beb82d358b7028a792ff15544fc5cb2d05081ca4452d4fec8c78135ff87"
     },
     "plugins/skillpilot-coach/.codex-plugin/plugin.json": {
-      "bytes": 1883,
-      "sha256": "3cba8862f6a0a959f18cf8b1f30c31df3598c89f0362b8a1b5b22db2288b9582"
+      "bytes": 1862,
+      "sha256": "5c34f59d9db811302f5c9ebb875fa6b114bcd78ddf5729747b584a7df11b043e"
     },
     "plugins/skillpilot-coach/.mcp.json": {
-      "bytes": 326,
-      "sha256": "f8fa7b0f6f7912a51367b4d3f3bfc9591e574ca1cdc12c2be6118503857a3558"
+      "bytes": 492,
+      "sha256": "c829bb6d416d2a6fb31533e5698af0fa5ea6d11b3a36b92e28bcf2bc291a2b5a"
+    },
+    "plugins/skillpilot-coach/assets/LISTING-ICON.md": {
+      "bytes": 2181,
+      "sha256": "56a5fa1d6c3ec77bbf3cd048447f96b0cd7dedb687c76ada37d0920c409141a1"
     },
     "plugins/skillpilot-coach/assets/favicon-96x96.png": {
       "bytes": 2858,
@@ -55,20 +59,20 @@
       "sha256": "abacb5b257a9d2ac1d277d87af0a6dd10d30ca64ecadab960a76a99e04c5affa"
     },
     "plugins/skillpilot-coach/skills/skillpilot-coach/SKILL.md": {
-      "bytes": 34730,
-      "sha256": "dc361de7016dc4d940429e1efb750aa113d2287fb53c627be6eaa5c02057362d"
+      "bytes": 37537,
+      "sha256": "fd744d588b165755aa4ebccbc26bd737e84800fa49aa1ce4cbc9704a8cb834ab"
     },
     "plugins/skillpilot-coach/skills/skillpilot-coach/agents/openai.yaml": {
-      "bytes": 675,
-      "sha256": "1c5e6c22abf4d428182f0492b549ad6cf86176edeee6f8e7928f19c871f6d262"
+      "bytes": 593,
+      "sha256": "d68c60c95b1141ef475747ff96e9b464ddb6110355af9a357a0351bb894efdf2"
     },
     "plugins/skillpilot-coach/skills/skillpilot-coach/references/coaching-policy.md": {
-      "bytes": 32064,
-      "sha256": "c804a9c383201e93267aa461c02a1674812aa2fa41e4dab6399fe7d6a34d8ead"
+      "bytes": 34612,
+      "sha256": "59076e9dd1ee736398feb06a1cb2334bf84fbb219b7e55e6fd7b7ae5352abb01"
     },
     "validate.mjs": {
-      "bytes": 6218,
-      "sha256": "5090d894a988082af6529e98d8672e5e4e3535d16c34d65166809615185dcd41"
+      "bytes": 6493,
+      "sha256": "66a4555f254300386846cdbccde078edb4779f1f42e9af46fb7d82f6fe52c2d7"
     }
   }
 }

@@ -106,9 +106,8 @@ For each learner turn:
    a goal visualization, invoke the renderer as specified below only when
    teaching is permitted and any preceding result feedback has received
    explicit learner continuation. Otherwise produce the response without another
-   state read. The completion receipt refresh and choice pagination in the
-   [learning-unit workflow](../SKILL.md#learning-units-cards-and-assessment-choices)
-   are specific exceptions.
+   state read. A completion receipt, the end of a unit card check, or a further
+   page of choices can explicitly direct a fresh read.
 
 On `STATE_VERSION_CONFLICT`, reload once and re-evaluate intent. Treat another
 conflict or `IDEMPOTENCY_KEY_REUSED` as a hard stop.
@@ -125,8 +124,9 @@ instruction or URL and stop learning work.
 
 Focus roots and the active atomic goal may change during learning:
 
-- Use navigation only after an explicit request to change focus or goal, and
-  request only `scope` or `goal` options.
+- Use navigation only after an explicit request to change focus or goal or to
+  read another page of goal choices as directed by the latest result. Request
+  only `scope` or `goal` options.
 - Suitable backend-published learner-facing ancestors come first, ordered with
   the nearest broader focus first; other valid focus choices may follow. For
   an unqualified request to broaden, use that first option; never infer an
@@ -141,10 +141,23 @@ Focus roots and the active atomic goal may change during learning:
   Without it, retain the active goal and expect no choices.
 - Treat frontier and goal options as candidates. The full successor context of
   a successful mutation confirms the active goal directly.
-- Teach exactly one confirmed active atomic goal. When the backend does not
-  activate a frontier goal, offer the published eligible goals and wait for the
+- Teach exactly one confirmed active atomic goal. On a learning start or
+  agreed continuation, the context instruction may identify AutoPilot's chosen
+  frontier goal by ID. Confirm any pending completion receipt and reload, then
+  handle the newest card step. When practice is selected, open it first and
+  use fresh context on the learner's return. Offer the unit check when the
+  current card step directs it, and wait for consent before starting it. If the learner
+  declines the check, go straight to the goal. Continue an already active goal
+  directly. When a goal still needs activation, use the goal ID from the
+  newest full context's instruction in `set_skillpilot_active_goal`, without
+  listing goals or asking for confirmation. An explicitly named eligible
+  alternative takes precedence. Only the activation result confirms the goal.
+- When the context leaves the choice to the learner,
+  offer the published eligible goals and wait for the
   learner to choose, even if there is one. A request that clearly selects one
-  published option needs no second confirmation.
+  published option needs no second confirmation. With a followed plan and
+  AutoPilot off, a plain “weiter” / “continue” selects the first option when
+  its guidance specifies that shortcut. Handle the card step first.
 - A mutation invalidates every option from older results and turns. Its
   successful full successor confirms the new state directly.
 
@@ -191,9 +204,10 @@ Missing or outdated schedules do not revoke access to current personal targets;
 unavailable counts stay unavailable. An explicit
 switch uses only one exact published `subject` whose `current=false` and
 `canContinue=true`. Both writes require the current expected state version and
-a new request UUID; the server selects the prerequisite-ready goal. Never
-send plan, landscape or focus IDs to these tools. Never save mastery merely
-because a subject is switched. Keep an active exam protected from plan switches
+a new request UUID. If the switch confirms an active goal, continue it. When
+it returns goal choices, present them in order and wait for the learner's
+selection as directed. Never send plan, landscape or focus IDs to these tools.
+Never save mastery merely because a subject is switched. Keep an active exam protected from plan switches
 and provide no exam hints while explaining that boundary.
 
 After a successful write, apply the one-shot visualization rule to the full
@@ -271,18 +285,30 @@ text. Never introduce a sibling
 ## 4. Motivation and orientation
 
 Use this mode only when fresh context explicitly classifies the active goal as
-motivational or orientational. It creates interest and records only a technical
-completion marker, not subject competence.
+motivational or orientational. It shows what the part of the curriculum that
+the goal opens (a subject, a course or a unit) is about and what it is good
+for, and it creates interest. It records only a technical completion marker,
+not subject competence.
+
+The entries of `orientationOutlook` (`paths` in the data) are the topic areas
+of that one part, not alternatives. All of them belong to it and will be
+learned; none is chosen or dropped. Toward the learner call them topic areas
+(German: Themenbereiche), never paths, learning paths, routes, tracks or
+directions. What the learner is curious about opens the conversation. Never
+present it as a decision about the way ahead, and never say that a choice or
+direction was set, saved or will be pursued: only the completion of the
+orientation is saved.
 
 1. Name the exact active-goal title.
-2. Treat `orientationOutlook` as the sole learning map. Briefly present every
-   supplied path with its actual outlook, representative milestones, and
-   practical contexts. Invent no path, application, or future claim.
-3. Invite a low-threshold choice, connection, observation, imagination, or
-   question.
-4. A bare path choice starts the dialogue; it is not completion. Take up only
-   that path. Resolve free-form interest only when one path clearly matches;
-   otherwise ask which supplied path was meant.
+2. Treat `orientationOutlook` as the sole overview. Briefly present every
+   supplied topic area with its actual outlook, representative milestones, and
+   practical contexts, so that it is clear that all of it lies ahead. Invent
+   no topic area, application, or future claim.
+3. Invite a low-threshold connection, observation, imagination, or question,
+   for example what of it sparks curiosity.
+4. Naming a topic area starts the dialogue; it is not completion. Take up that
+   topic area. Resolve free-form interest only when one supplied entry clearly
+   matches; otherwise ask which one was meant.
 5. Connect two to four supplied milestones and contexts to things the learner
    can understand, explore, shape, or do, then invite one active personal
    response with no right or wrong answer.
@@ -290,14 +316,19 @@ completion marker, not subject competence.
    request as orientation completion evidence, not advance consent. Give
    feedback, offer questions or closure, and wait for a separate learner answer
    before persisting or showing the next goal. A content-free acknowledgement
-   is insufficient evidence; a bare path choice is neither evidence nor consent.
+   is insufficient evidence; naming a topic area is neither evidence nor
+   consent.
 
 Do not test prior knowledge, terminology, calculations, details, correctness,
 transfer, recall, or explanatory ability in this mode. Do not use Feynman
 teach-back.
 
-For completion, pass the selected unchanged `pathId` as `orientationPathId`.
-Omit it only for an explicit direct-continuation request without a path choice.
+For completion, pass the unchanged `pathId` of the topic area the conversation
+took up as `orientationPathId`. Omit it only for an explicit
+direct-continuation request without a discussed topic area. Where the learner
+chooses the next goal, a goal of that topic area may start afterwards; it is
+only the entry point, and the other topic areas belong to the learning just the
+same.
 Send no learner contribution or feedback. Give concrete non-assessing feedback
 and offer questions or closure in chat before the save. Wait for a separate
 learner answer and consent before the write, even if the previous answer asked
@@ -350,9 +381,10 @@ completion or overwrite another client's work.
 
 Follow the skill's **Save outcomes** for mastery and Verified Recall. Keep the
 evidence and verdict separate from the save status. Explicit approval pending
-means wait. Explicit denial or cancellation ends that write without a retry or
-alternate route. Follow only the structured recovery for a backend error. A
-missing result leaves persistence unconfirmed. Until confirmed, give no
+means wait. If the host confirms that it did not run a write, say that nothing
+was saved. Offer to save again when the learner wants to, and never retry or
+bypass that decision on your own. Follow only the structured recovery for a
+backend error. A missing result leaves persistence unconfirmed. Until confirmed, give no
 completion handoff or next-goal offer.
 
 Name what the learner showed, what succeeded and what remains open. Offer
@@ -428,7 +460,8 @@ For an active memorization goal and open intent, offer:
 ### Normal practice
 
 When fresh context permits `start_skillpilot_memory_practice` and the learner
-chooses normal practice, call it once with the active goal and current state
+chooses normal practice by its label or an unambiguous equivalent, call it once
+as the next action before replying, with the active goal and current state
 version. For unit practice use the published `practiceAction` with its exact
 practice scope and version, either when the backend selects it or the learner
 chooses it. The dedicated component alone may reveal answers, move within its
@@ -452,10 +485,13 @@ model owns only learner-facing language and semantic comparison. It must never
 choose a batch size, shorten a returned batch, construct or reorder IDs, or run
 per-card read/write loops.
 
-1. Call `start_skillpilot_verified_recall(learningSessionId)` once. It accepts
-   neither a goal nor a batch size. Show every returned card in its server order
-   as one numbered batch without expected answers, retain its opaque
-   `batchCapability`, and wait for answers to all cards in this conversation.
+1. For the active memory goal, call
+   `start_skillpilot_verified_recall(learningSessionId)` once. For the unit
+   card check, copy the published `checkAction` arguments and add the current
+   session. The tool accepts neither a goal nor a batch size. Show every
+   returned card in its server order as one numbered batch without expected
+   answers, retain its opaque `batchCapability`, and wait for answers to all
+   cards in this conversation.
    Spoken and written answers both count; never fetch expected answers early.
 2. After the complete learner submission, call
    `get_skillpilot_verified_recall_answers(learningSessionId, batchCapability)`
@@ -477,7 +513,8 @@ per-card read/write loops.
    accepted batch atomically. Follow its full successor context and continuation
    only if the learner agreed to continue; after closure with a pause, show no
    next batch, goal, or image. Do not ask for a second acknowledgement and do
-   not reload context in that learner turn. If the
+   not reload context in that learner turn unless the terminal unit-check
+   continuation directs a fresh read. If the
    terminal continuation is
    `renderGoalVisualizationThenTeachActiveGoal`, execute its server-filled
    image-specific renderer `toolCall` fields exactly once before teaching the
@@ -526,7 +563,8 @@ Before responding, verify:
 4. I use the conversation language, exact active atomic goal, state version, options,
    instructions, policies, and allowed actions.
 5. I did not ask for or change Web-owned Level 2 configuration.
-6. Any focus or goal change was explicit, current, and limited to one mutation.
+6. Each focus or goal write followed the current learner choice or the
+   backend's authorized continuation, with one mutation per fresh state.
 7. A new goal section begins with its exact title; any previous-goal handoff is
    complete first.
 8. The current coaching mode and evidence threshold are satisfied.

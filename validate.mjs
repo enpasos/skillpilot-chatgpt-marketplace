@@ -1,3 +1,4 @@
+// Standalone validator shipped as validate.mjs in candidate marketplace exports.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { lstatSync, readFileSync, readdirSync } from "node:fs";
@@ -12,7 +13,7 @@ export const pluginFiles = [
   "skills/skillpilot-coach/SKILL.md",
   "skills/skillpilot-coach/agents/openai.yaml",
   "skills/skillpilot-coach/references/coaching-policy.md",
-  "assets/favicon-96x96.png", "assets/web-app-manifest-512x512.png",
+  "assets/favicon-96x96.png", "assets/web-app-manifest-512x512.png", "assets/LISTING-ICON.md",
 ];
 export const catalogFile = ".agents/plugins/marketplace.json";
 export const templateFiles = [catalogFile, "README.md", "CHANGELOG.md", "validate.mjs", ".github/workflows/validate.yml"];
@@ -62,7 +63,12 @@ export function validatePlugin(manifest, mcp) {
   assert.ok(Object.keys(manifest).every(key => keys.includes(key)), "Unknown manifest field or app/hook reference");
   assert.deepEqual(mcp, { mcpServers: { [identity]: {
     type: "http", url: endpoint,
-    extensions: { "com.openai": { auth: { type: "oauth", client: { mode: "cimd" } } } },
+    extensions: { "com.openai": { auth: {
+      type: "oauth",
+      authorizationUrl: "https://skillpilot.com/api/openai/v1/oauth2/authorize",
+      tokenUrl: "https://skillpilot.com/api/openai/v1/oauth2/token",
+      client: { mode: "cimd" },
+    } } },
   } } }, "Only the protected production MCP endpoint with OAuth/CIMD is allowed; no headers, secrets, commands or alternate providers");
   assert.equal(manifest.interface.supportURL, "https://skillpilot.com/imprint");
   assert.equal(manifest.interface.composerIcon, "./assets/favicon-96x96.png");
